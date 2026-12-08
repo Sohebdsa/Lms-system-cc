@@ -5,7 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { List, X, Globe, CaretDown, ArrowRight } from "@phosphor-icons/react";
+import { List, X, Globe, CaretDown } from "@phosphor-icons/react";
 import { useLanguage } from "@/lib/language-context";
 import { archivo } from "@/lib/fonts";
 import type { Language } from "@/types";
@@ -126,7 +126,7 @@ export default function Navbar() {
               })}
             </nav>
 
-            {/* Right: language + CTA + mobile toggle */}
+            {/* Right: language + mobile toggle */}
             <div className="flex items-center gap-2">
               <div className="relative hidden sm:block">
                 <button
@@ -177,26 +177,6 @@ export default function Navbar() {
                   )}
                 </AnimatePresence>
               </div>
-
-              {/* CTA: a small version of the hero's split pill */}
-              <Link
-                href="/videos"
-                className="group hidden sm:inline-flex items-stretch h-10 text-[12px] font-extrabold uppercase tracking-[0.04em]"
-              >
-                <span
-                  className="relative z-[1] grid place-items-center px-3.5 rounded-full border-[1.5px]"
-                  style={{ borderColor: "var(--text)", backgroundColor: "#FFFBF3", color: INK_ON_HALDI }}
-                >
-                  Free
-                </span>
-                <span
-                  className="-ml-4 inline-flex items-center gap-1.5 pl-6 pr-4 rounded-r-full border-[1.5px] transition-colors duration-200 group-hover:text-[#F7EFE3] group-hover:bg-[#C4452E]"
-                  style={{ borderColor: "var(--text)", backgroundColor: HALDI, color: INK_ON_HALDI }}
-                >
-                  Start learning
-                  <ArrowRight size={12} weight="bold" className="transition-transform group-hover:translate-x-0.5" />
-                </span>
-              </Link>
 
               <button
                 type="button"
@@ -267,15 +247,6 @@ export default function Navbar() {
                     })}
                   </div>
 
-                  <Link
-                    href="/videos"
-                    onClick={() => setMobileOpen(false)}
-                    className="mt-3 mx-2 inline-flex items-center justify-center gap-2 h-11 rounded-full border-[1.5px] text-sm font-extrabold uppercase tracking-wide"
-                    style={{ borderColor: "var(--text)", backgroundColor: HALDI, color: INK_ON_HALDI }}
-                  >
-                    Start learning free
-                    <ArrowRight size={14} weight="bold" />
-                  </Link>
                 </div>
               </motion.div>
             )}
