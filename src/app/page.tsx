@@ -3,33 +3,23 @@
 import { motion } from "motion/react";
 import Link from "next/link";
 import Image from "next/image";
-import { BookOpen, GameController, Globe, ShieldCheck, ArrowUpRight, Heart } from "@phosphor-icons/react";
+import { BookOpen, GameController, Globe } from "@phosphor-icons/react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import PosterHeading from "@/components/layout/PosterHeading";
-import VideoCard from "@/components/video/VideoCard";
-import GameCard from "@/components/games/GameCard";
 import DeviHero from "@/components/home/DeviHero";
-import { VIDEOS, GAMES } from "@/lib/data";
-
-// ─── Marquee data
-const MARQUEE_ITEMS = [
-  "Kannada", "Hindi", "English", "Free Forever", "No Registration",
-  "12+ Videos", "5 Games", "Open Access", "For Every Child", "India",
-];
 
 // ─── Stats
 const STATS = [
-  { value: "12+", label: "Educational videos", icon: BookOpen },
+  { value: "9", label: "Educational videos", icon: BookOpen },
   { value: "5", label: "Interactive games", icon: GameController },
   { value: "3", label: "Languages", icon: Globe },
-  { value: "∞", label: "Free. Always.", icon: ShieldCheck },
 ];
 
 // ─── Framework steps – colours rotate: Sindoor, Indigo, Haldi, Deep teal
 const JOURNEY = [
   { step: "01", key: "Know", desc: "Access quality content in Kannada, Hindi, and English.", color: "#C4452E" },
-  { step: "02", key: "Access", desc: "No barriers. No login. Learn instantly.", color: "#2F4A73" },
+  { step: "02", key: "Access", desc: "No barriers. Learn instantly.", color: "#2F4A73" },
   { step: "03", key: "Empower", desc: "Build skills through videos and interactive games.", color: "#E2A93B" },
   { step: "04", key: "Champion", desc: "Help bridge India's education gap together.", color: "#3F6E68" },
 ];
@@ -37,9 +27,6 @@ const JOURNEY = [
 const ease = [0.16, 1, 0.3, 1] as const;
 
 export default function HomePage() {
-  const featured = VIDEOS.slice(0, 6);
-  const featuredGames = GAMES.slice(0, 3);
-
   return (
     <div className="min-h-screen relative z-0" style={{ color: "var(--ink)" }}>
       <Navbar />
@@ -47,35 +34,11 @@ export default function HomePage() {
       {/* ═══════════════════════════ HERO – Devi poster */}
       <DeviHero />
 
-      {/* ═══════════════════════════ MARQUEE – inverted ink strip */}
-      <section
-        className="py-4 overflow-hidden border-y-[1.5px]"
-        style={{ backgroundColor: "var(--ink)", borderColor: "var(--ink)" }}
-        aria-label="Highlights"
-      >
-        <div className="flex gap-10">
-          {[0, 1].map((clone) => (
-            <div key={clone} className="marquee-track flex gap-10 shrink-0" aria-hidden={clone === 1}>
-              {MARQUEE_ITEMS.map((item, i) => (
-                <span
-                  key={i}
-                  className="font-poster flex items-center gap-10 whitespace-nowrap text-xl md:text-2xl"
-                  style={{ color: "var(--bg)" }}
-                >
-                  {item}
-                  <span aria-hidden style={{ color: "var(--haldi)" }}>✱</span>
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* ═══════════════════════════ STATS */}
       <section id="explore" className="py-20 scroll-mt-24">
         <div className="container-xl">
-          <PosterHeading index="01" eyebrow="At a glance" title="Everything here" accent="is free." stamp="No sign-up" />
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <PosterHeading index="01" eyebrow="At a glance" />
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {STATS.map((stat, i) => {
               const lead = i === 0;
               return (
@@ -143,38 +106,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ═══════════════════════════ FEATURED VIDEOS */}
-      <section className="py-20 border-t-[1.5px]" style={{ borderColor: "var(--ink)" }}>
-        <div className="container-xl">
-          <PosterHeading
-            index="03"
-            eyebrow="Multilingual library"
-            title="Learn in your"
-            accent="language."
-            action={{ href: "/videos", label: "View all videos" }}
-          />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featured.map((v, i) => <VideoCard key={v.id} video={v} index={i} />)}
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════ GAMES */}
-      <section className="py-20 border-t-[1.5px]" style={{ borderColor: "var(--ink)" }}>
-        <div className="container-xl">
-          <PosterHeading
-            index="04"
-            eyebrow="Interactive learning"
-            title="Games that"
-            accent="teach."
-            action={{ href: "/games", label: "All games" }}
-          />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featuredGames.map((g, i) => <GameCard key={g.id} game={g} index={i} />)}
-          </div>
-        </div>
-      </section>
-
       {/* ═══════════════════════════ MISSION CTA – sindoor poster */}
       <section className="pt-10 pb-24">
         <div className="container-xl">
@@ -200,7 +131,7 @@ export default function HomePage() {
             />
             <div className="relative max-w-3xl">
               <span className="poster-eyebrow mb-6" style={{ borderColor: "#F7EFE3", color: "#F7EFE3" }}>
-                <b>05</b>
+                <b>03</b>
                 Our mission
               </span>
               <h2 className="font-poster mb-6" style={{ color: "#F7EFE3", fontSize: "clamp(2.25rem, 5.5vw, 4.5rem)" }}>
@@ -215,19 +146,8 @@ export default function HomePage() {
               <div className="flex flex-wrap gap-3">
                 <Link href="/videos" className="poster-btn" style={{ borderColor: "#3A2420" }}>
                   <BookOpen size={16} weight="bold" />
-                  Start learning free
+                  Start learning
                 </Link>
-                <a
-                  href="https://collectiveconsciousness.in/donate"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 h-12 px-6 rounded-full border-[1.5px] text-[13px] font-extrabold uppercase tracking-wider transition-colors hover:bg-[#F7EFE3] hover:text-[#C4452E]"
-                  style={{ borderColor: "#F7EFE3", color: "#F7EFE3" }}
-                >
-                  <Heart size={14} weight="fill" />
-                  Support the mission
-                  <ArrowUpRight size={14} weight="bold" />
-                </a>
               </div>
             </div>
 

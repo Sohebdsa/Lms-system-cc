@@ -26,7 +26,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-[1.6fr_1fr_1.4fr] gap-12">
           {/* Brand */}
           <div>
-            <Link href="/" className="inline-flex items-center gap-3 mb-5">
+            <Link href="/" className="inline-flex items-center gap-3">
               <span className="grid place-items-center w-12 h-12 rounded-full border-[1.5px]" style={{ borderColor: INK, backgroundColor: CREAM }}>
                 <Image src="/CCLOGOONLY.png" alt="" width={40} height={40} className="w-9 h-9 object-contain" />
               </span>
@@ -36,21 +36,6 @@ export default function Footer() {
                 Consciousness
               </span>
             </Link>
-            <p className="text-sm leading-relaxed max-w-sm mb-6 font-semibold" style={{ color: "rgba(58,36,32,0.82)" }}>
-              Free multilingual education for every child in India. Kannada, Hindi and English, with no
-              registration and no cost.
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {["Societies Act 1860", "80G", "12A"].map((badge) => (
-                <span
-                  key={badge}
-                  className="text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full border-[1.5px]"
-                  style={{ borderColor: INK, backgroundColor: CREAM }}
-                >
-                  {badge}
-                </span>
-              ))}
-            </div>
           </div>
 
           {/* Links */}

@@ -26,14 +26,12 @@ const NAV_OFFSET = "88px"
 const SERVICES = [
   { label: "Watch videos", href: "/videos" },
   { label: "Play games", href: "/games" },
-  { label: "Show me around", href: "#explore" },
 ]
 
 const GREETINGS = [
   "Namaste! I'm Devi. Tap me again!",
   "Our videos speak Kannada, Hindi and English.",
   "Want to play? Try “Play games” down below.",
-  "Everything here is free. No sign-up!",
   "Hehe, that tickles!",
 ]
 
@@ -47,53 +45,22 @@ const CSS = `
    real width (same as the navbar), so wide screens spread out instead of boxing the poster in the middle. */
 .dvh-stage{position:absolute;inset:0;container:dvhs / size;--u:min(1cqw,1.7778cqh);--ex:calc((100cqw - 100*var(--u)) / 2);--ey:calc((100cqh - 56.25*var(--u)) / 2);--L:calc((1cqw - var(--u)) * 4.6);}
 
-.dvh-top{position:absolute;left:calc(4.6*var(--u) + var(--L));right:calc(4.6*var(--u) + var(--L));top:calc(var(--ey) + 1.7*var(--u));display:grid;grid-template-columns:auto auto 1fr auto auto;align-items:center;column-gap:calc(2.4*var(--u));font-size:calc(1.05*var(--u));font-weight:800;line-height:1.1;text-transform:uppercase;letter-spacing:.02em;}
-.dvh-index{display:inline-flex;align-items:center;gap:.9em;border:calc(.12*var(--u)) solid var(--dvh-ink);border-radius:999px;padding:.12em .9em .12em .12em;font-size:.72em;}
-.dvh-index b{background:var(--dvh-accent);color:#3A2420;border-radius:999px;padding:.3em 1.2em;font-weight:800;}
-.dvh-tagline{font-size:1.18em;font-weight:900;margin-left:calc(1*var(--u));}
-.dvh-brace{grid-column:4;font-size:1.3em;font-weight:700;letter-spacing:.04em;margin-right:calc(2.6*var(--u));}
-.dvh-reel{grid-column:5;display:flex;align-items:center;gap:.8em;font-size:.8em;text-align:right;}
-.dvh-reel i{display:block;width:1.9em;height:1.9em;border-radius:50%;background:${SINDOOR};border:calc(.12*var(--u)) solid var(--dvh-ink);flex:none;}
+.dvh-top{position:absolute;left:calc(4.6*var(--u) + var(--L));right:calc(4.6*var(--u) + var(--L));top:calc(var(--ey) + 1.7*var(--u));display:grid;grid-template-columns:auto;align-items:center;column-gap:calc(2.4*var(--u));font-size:calc(1.05*var(--u));font-weight:800;line-height:1.1;text-transform:uppercase;letter-spacing:.02em;}
+.dvh-tagline{font-size:1.18em;font-weight:900;}
 
-.dvh-h1{position:absolute;left:calc(8.8*var(--u) + var(--L));top:calc(var(--ey) + 8.7*var(--u));margin:0;font-family:var(--dvh-display);font-weight:400;font-size:calc(6.5*var(--u));line-height:.93;letter-spacing:-.04em;text-transform:uppercase;color:var(--dvh-ink);}
+.dvh-h1{position:absolute;left:calc(8.8*var(--u) + var(--L));top:calc(var(--ey) + 12*var(--u));margin:0;font-family:var(--dvh-display);font-weight:400;font-size:calc(7.6*var(--u));line-height:.93;letter-spacing:-.04em;text-transform:uppercase;color:var(--dvh-ink);}
 .dvh-line{display:block;width:max-content;white-space:nowrap;position:relative;}
-.dvh-line-2{color:${SINDOOR};}
 .dvh-ch{display:inline-block;transition:transform .35s cubic-bezier(.3,1.6,.5,1),color .2s;}
 .dvh-ch:hover{transform:translateY(-.08em) rotate(-4deg);color:var(--dvh-accent);}
 .dvh-arrow{display:inline-block;width:.6em;height:.6em;margin:0 .06em 0 .1em;vertical-align:-.02em;}
 .dvh-arrow path{stroke:currentColor;stroke-width:15;fill:none;stroke-linecap:square;}
-.dvh-badge{position:absolute;top:-.02em;left:calc(100% + .55em);font-family:var(--font-sf-text),system-ui,sans-serif;font-size:.2em;font-weight:800;letter-spacing:0;line-height:1;text-transform:none;border:calc(.13*var(--u)) solid var(--dvh-ink);border-radius:50%;padding:.75em 1.15em;transform:rotate(-9deg);transition:background .25s,transform .4s cubic-bezier(.3,1.6,.5,1);cursor:default;white-space:nowrap;}
-.dvh-badge:hover{background:var(--dvh-accent);color:#3A2420;transform:rotate(6deg) scale(1.08);}
-.dvh-swash{position:relative;display:inline-block;}
-.dvh-swash svg{position:absolute;left:-.95em;top:.3em;width:2.55em;height:.72em;overflow:visible;pointer-events:none;}
-.dvh-swash path{fill:none;stroke:var(--dvh-ink);stroke-width:calc(.2*var(--u));stroke-linecap:round;stroke-dasharray:1;animation:dvh-draw 1.6s .5s cubic-bezier(.6,0,.2,1) both;}
-.dvh-h1:hover .dvh-swash path{animation:dvh-draw 1.1s cubic-bezier(.6,0,.2,1) both;}
-.dvh-l4{font-size:1.2em;letter-spacing:-.02em;margin-top:.04em;}
-.dvh-vtag{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:-.02em;margin:0 .1em 0 .06em;width:.2em;}
-.dvh-vtag span{display:block;background:var(--dvh-ink);color:var(--dvh-paper);writing-mode:vertical-rl;font-family:var(--font-sf-text),system-ui,sans-serif;font-size:.105em;font-weight:800;letter-spacing:.12em;padding:.55em 0;text-align:center;}
-.dvh-vtag i{display:block;height:.34em;background:repeating-linear-gradient(to bottom,var(--dvh-ink) 0 .02em,transparent .02em .045em);}
-.dvh-bracket{position:relative;display:inline-block;padding:0 .08em;}
-.dvh-bracket svg{position:absolute;left:-.02em;top:-.1em;width:calc(100% + .04em);height:calc(100% + .22em);overflow:visible;}
-.dvh-bracket path{fill:none;stroke:var(--dvh-ink);stroke-width:calc(.62*var(--u));transition:transform .45s cubic-bezier(.3,1.6,.5,1);}
-.dvh-bracket:hover .dvh-arc-t{transform:translateY(-10px);}
-.dvh-bracket:hover .dvh-arc-b{transform:translateY(10px);}
-.dvh-star{display:inline-block;font-size:.66em;vertical-align:.5em;margin-left:.02em;color:${SINDOOR};transition:transform .6s cubic-bezier(.3,1.6,.5,1);}
-.dvh-l4:hover .dvh-star{transform:rotate(180deg) scale(1.2);}
 
-.dvh-pill{position:absolute;left:calc(8.8*var(--u) + var(--L));top:calc(var(--ey) + 41*var(--u));display:flex;align-items:stretch;font-size:calc(1.72*var(--u));font-weight:800;line-height:1;}
-.dvh-pill-a{position:relative;z-index:1;background:var(--dvh-card);color:var(--dvh-ink);border:calc(.16*var(--u)) solid var(--dvh-ink);border-radius:999px;padding:.72em 1.25em;}
-.dvh-pill-b{display:inline-flex;align-items:center;gap:.5em;margin-left:-1.4em;padding:.72em 3.4em .72em 3.1em;background:var(--dvh-accent);color:#3A2420;border:calc(.16*var(--u)) solid var(--dvh-ink);border-radius:0 999px 999px 0;text-decoration:none;transition:background .25s,color .25s,padding .35s cubic-bezier(.3,1.4,.5,1);}
-.dvh-pill-b em{font-style:normal;display:inline-block;width:0;overflow:hidden;opacity:0;transition:width .35s,opacity .25s;}
-.dvh-pill-b:hover,.dvh-pill-b:focus-visible{background:${SINDOOR};color:#F7EFE3;padding-right:2.4em;outline:none;}
-.dvh-pill-b:hover em,.dvh-pill-b:focus-visible em{width:1em;opacity:1;}
 
-.dvh-flower{position:absolute;left:calc(35.4*var(--u) + var(--L));top:calc(var(--ey) + 36*var(--u));width:calc(7.4*var(--u));aspect-ratio:1;animation:dvh-spin 22s linear infinite;}
+.dvh-flower{position:absolute;left:calc(9*var(--u) + var(--L));top:calc(var(--ey) + 24*var(--u));width:calc(7.4*var(--u));aspect-ratio:1;animation:dvh-spin 22s linear infinite;}
 .dvh-flower svg{display:block;width:100%;height:100%;overflow:visible;transition:transform .5s cubic-bezier(.3,1.8,.5,1);}
 .dvh-flower:hover svg{transform:scale(1.18) rotate(40deg);}
 .dvh-flower path{fill:var(--dvh-accent);stroke:var(--dvh-ink);stroke-width:2.6;stroke-linejoin:round;}
 .dvh-flower circle{fill:${SINDOOR};stroke:var(--dvh-ink);stroke-width:2;}
-.dvh-curl{position:absolute;left:calc(43.2*var(--u) + var(--L));top:calc(var(--ey) + 29.5*var(--u));width:calc(5.6*var(--u));aspect-ratio:1;overflow:visible;pointer-events:none;}
-.dvh-curl path{fill:none;stroke:var(--dvh-ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;animation:dvh-draw 1.4s 1s cubic-bezier(.6,0,.2,1) both;}
 
 .dvh-services{position:absolute;left:calc(8.8*var(--u) + var(--L));bottom:calc(var(--ey) + 2.6*var(--u));display:flex;gap:calc(4*var(--u));margin:0;padding:0;list-style:none;font-size:calc(1.3*var(--u));font-weight:800;}
 .dvh-services li{position:relative;padding-bottom:.25em;}
@@ -123,15 +90,10 @@ const CSS = `
 
 @container dvh (orientation: portrait){
 .dvh-stage{inset:auto;left:50%;top:0;transform:translateX(-50%);width:min(100cqw,56.25cqh);height:100cqh;--u:1cqw;--ex:0px;--ey:0px;--L:0px;}
-.dvh-top{top:4cqw;left:6%;right:6%;grid-template-columns:auto 1fr auto;font-size:2.5cqw;}
-.dvh-tagline,.dvh-brace{display:none;}
-.dvh-reel{grid-column:3;}
-.dvh-h1{left:7%;top:15cqw;font-size:11.4cqw;}
-.dvh-badge{left:auto;right:0;top:5.6em;font-size:.2em;}
-.dvh-pill{left:7%;top:68cqw;font-size:3.5cqw;}
-.dvh-flower{left:auto;right:6%;top:64cqw;width:13%;}
-.dvh-curl{left:auto;right:4%;top:42cqw;width:11%;}
-.dvh-services{left:7%;right:7%;bottom:auto;top:82cqw;flex-wrap:wrap;gap:1.6cqw 5cqw;font-size:3cqw;}
+.dvh-top{top:4cqw;left:6%;right:6%;font-size:2.5cqw;}
+.dvh-h1{left:7%;top:16cqw;font-size:11.4cqw;}
+.dvh-flower{left:auto;right:7%;top:40cqw;width:11%;}
+.dvh-services{left:7%;right:7%;bottom:auto;top:34cqw;flex-wrap:wrap;gap:1.6cqw 5cqw;font-size:3cqw;}
 .dvh-rule-l{left:3%;top:20cqw;height:12cqw;}
 .dvh-rule-r{right:auto;left:95%;top:auto;bottom:40cqw;height:12cqw;}
 .dvh-char{right:auto;left:6%;width:88%;bottom:-.6%;}
@@ -368,74 +330,21 @@ export default function DeviHero() {
 
         <div className="dvh-stage">
           <div className="dvh-top">
-            <span className="dvh-index">
-              <b>Free</b>
-              Learning for every child
-            </span>
             <span className="dvh-tagline">Kannada · Hindi · English</span>
-            <span className="dvh-brace">{"{"}Videos/Games{"}"}</span>
-            <span className="dvh-reel">
-              <i aria-hidden="true" />
-              <span>
-                Collective Consciousness
-                <br />
-                Bangalore, India
-              </span>
-            </span>
           </div>
 
           <span className="dvh-rule dvh-rule-l" aria-hidden="true" />
           <span className="dvh-rule dvh-rule-r" aria-hidden="true" />
 
-          <h1 className="dvh-h1" aria-label="Learn, play, without borders. Grow up together.">
+          <h1 className="dvh-h1" aria-label="Learn, play.">
             <span className="dvh-line" aria-hidden="true">
               {chars("Learn")}
               <svg className="dvh-arrow" viewBox="0 0 100 100">
                 <path d="M14 14 L84 84 M84 30 V84 H30" />
               </svg>
               {chars("Play")}
-              <span className="dvh-badge" data-perch="" data-perch-start="" data-perch-x="0.62">Free forever</span>
-            </span>
-            <span className="dvh-line dvh-line-2" aria-hidden="true">
-              {chars("Without")}
-            </span>
-            <span className="dvh-line" aria-hidden="true">
-              {chars("Border")}
-              <span className="dvh-swash">
-                <span className="dvh-ch">S</span>
-                <svg viewBox="0 0 255 72" preserveAspectRatio="none">
-                  <path pathLength={1} d="M6 44 C40 18 150 4 222 14 C262 20 258 48 214 58 C150 72 60 70 30 60 C10 53 20 40 60 34" />
-                </svg>
-              </span>
-            </span>
-            <span className="dvh-line dvh-l4" aria-hidden="true">
-              {chars("Grow")}
-              <span className="dvh-vtag">
-                <span>Together</span>
-                <i />
-              </span>
-              <span className="dvh-bracket">
-                <svg viewBox="0 0 100 120" preserveAspectRatio="none">
-                  <path className="dvh-arc-t" vectorEffect="non-scaling-stroke" d="M4 16 Q50 -8 96 16" />
-                  <path className="dvh-arc-b" vectorEffect="non-scaling-stroke" d="M4 104 Q50 128 96 104" />
-                </svg>
-                Up
-              </span>
-              <span className="dvh-star">*</span>
             </span>
           </h1>
-
-          <svg className="dvh-curl" viewBox="0 0 100 100" aria-hidden="true">
-            <path pathLength={1} d="M92 8 C70 6 52 22 58 40 C63 56 84 52 80 36 C76 22 50 30 40 48 C32 62 26 74 16 84 M14 66 L14 86 L34 86" />
-          </svg>
-
-          <div className="dvh-pill" data-perch="" data-perch-x="0.82">
-            <span className="dvh-pill-a">No sign-up*</span>
-            <Link className="dvh-pill-b" href="/videos">
-              Start learning
-              <em aria-hidden="true">→</em>
-            </Link>
-          </div>
 
           {/* A marigold, spinning slowly */}
           <div className="dvh-flower" aria-hidden="true">
