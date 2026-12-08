@@ -3,7 +3,7 @@
 import { motion } from "motion/react";
 import Link from "next/link";
 import Image from "next/image";
-import { BookOpen, GameController, Globe, ArrowUpRight, Heart } from "@phosphor-icons/react";
+import { BookOpen, GameController, Globe } from "@phosphor-icons/react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import PosterHeading from "@/components/layout/PosterHeading";
@@ -146,19 +146,8 @@ export default function HomePage() {
               <div className="flex flex-wrap gap-3">
                 <Link href="/videos" className="poster-btn" style={{ borderColor: "#3A2420" }}>
                   <BookOpen size={16} weight="bold" />
-                  Start learning free
+                  Start learning
                 </Link>
-                <a
-                  href="https://collectiveconsciousness.in/donate"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 h-12 px-6 rounded-full border-[1.5px] text-[13px] font-extrabold uppercase tracking-wider transition-colors hover:bg-[#F7EFE3] hover:text-[#C4452E]"
-                  style={{ borderColor: "#F7EFE3", color: "#F7EFE3" }}
-                >
-                  <Heart size={14} weight="fill" />
-                  Support the mission
-                  <ArrowUpRight size={14} weight="bold" />
-                </a>
               </div>
             </div>
 

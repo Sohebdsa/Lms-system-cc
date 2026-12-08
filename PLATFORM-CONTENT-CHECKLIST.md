@@ -37,14 +37,14 @@ Legend: `[ ]` to do · `[x]` done (branch `homepage-hero-navbar-updates`) · ❓
 - [x] Renumber the remaining sections (the mission section is now "03").
 
 ### Mission section (red, "Education is a right, not a privilege")
-- [ ] Change "START LEARNING FREE" to "START LEARNING" (remove "FREE").
-- [ ] Remove the "Support the mission" button.
-- ❓ *These marks are green, not red. Do green marks also mean "remove"? We have assumed yes.*
+- [x] Change "START LEARNING FREE" to "START LEARNING" (remove "FREE").
+- [x] Remove the "Support the mission" button.
+- ✅ Green marks mean "remove" too (confirmed).
 
 ### Footer
-- [ ] Remove the description text under the logo ("Free multilingual education for every child in India… no registration and no cost").
-- [ ] Remove the row of small pill badges under that text.
-- ❓ *The footer still has a "Support the mission" button. Keep it or remove it (to match the mission section)?*
+- [x] Remove the description text under the logo ("Free multilingual education for every child in India… no registration and no cost").
+- [x] Remove the row of small pill badges under that text ("Societies Act 1860", "80G", "12A").
+- ✅ Footer "Support the mission" button: keep it (confirmed). It is now the only donate link on the home page.
 
 ### Font
 - [x] Use **Andika** for all text (body and normal headings). The big poster headings (e.g. "LEARN ↘ PLAY", "FROM AWARENESS") stay in Archivo Black. Andika has no Kannada or Hindi letters, so those use Noto Sans Kannada / Noto Sans Devanagari. Removed the old SF Pro, DM Sans and Syne fonts.
