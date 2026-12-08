@@ -29,12 +29,12 @@ Legend: `[ ]` to do · `[x]` done (branch `homepage-hero-navbar-updates`) · ❓
 - [ ] ❓ *Games count still says 5. With 4 existing + 2 new games it would be 6. Which number is right?*
 
 ### Section 02 – "From awareness to impact" (Know / Access / Empower / Champion)
-- [ ] On the ACCESS card, remove the struck word ("No sign-up"). Text becomes "No barriers. Learn instantly."
+- [x] On the ACCESS card, remove the struck word ("No login"). Text becomes "No barriers. Learn instantly."
 
 ### Sections 03 and 04
-- [ ] Remove section 03 "Multilingual library" (featured videos) from the home page.
-- [ ] Remove section 04 "Interactive learning" (featured games) from the home page.
-- [ ] Renumber the remaining sections (the mission section is currently "05").
+- [x] Remove section 03 "Multilingual library" (featured videos) from the home page.
+- [x] Remove section 04 "Interactive learning" (featured games) from the home page.
+- [x] Renumber the remaining sections (the mission section is now "03").
 
 ### Mission section (red, "Education is a right, not a privilege")
 - [ ] Change "START LEARNING FREE" to "START LEARNING" (remove "FREE").
@@ -47,7 +47,7 @@ Legend: `[ ]` to do · `[x]` done (branch `homepage-hero-navbar-updates`) · ❓
 - ❓ *The footer still has a "Support the mission" button. Keep it or remove it (to match the mission section)?*
 
 ### Font
-- [ ] ❓ *Client asks "Is Andika font being used?" — **No.** The site uses Syne, DM Sans, Archivo Black and SF Pro Display. Do they want Andika? Note: Andika covers English letters only, not Kannada or Hindi scripts, so we would still need a second font for those. If yes, which text should use it (body text only, or headings too)?*
+- [x] Use **Andika** for all text (body and normal headings). The big poster headings (e.g. "LEARN ↘ PLAY", "FROM AWARENESS") stay in Archivo Black. Andika has no Kannada or Hindi letters, so those use Noto Sans Kannada / Noto Sans Devanagari. Removed the old SF Pro, DM Sans and Syne fonts.
 
 ---
 

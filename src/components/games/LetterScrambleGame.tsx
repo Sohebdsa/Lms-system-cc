@@ -153,7 +153,7 @@ export default function LetterScrambleGame() {
           <div
             key={i}
             className="w-14 h-14 rounded-2xl border-2 flex items-center justify-center text-2xl font-extrabold transition-all shadow-xs"
-            style={{ ...slotStyle(i), fontFamily: "var(--font-syne, system-ui)" }}
+            style={{ ...slotStyle(i), fontFamily: "var(--font-reading)" }}
           >
             {answer[i] || ""}
           </div>

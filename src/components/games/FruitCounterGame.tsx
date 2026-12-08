@@ -146,7 +146,7 @@ export default function FruitCounterGame() {
             key={opt}
             onClick={() => handleAnswer(opt)}
             className="py-4 rounded-2xl text-3xl font-extrabold border-2 transition-all duration-200 active:scale-95 shadow-xs"
-            style={{ ...optionStyle(opt), fontFamily: "var(--font-syne, system-ui)" }}
+            style={{ ...optionStyle(opt), fontFamily: "var(--font-reading)" }}
             onMouseEnter={e => { if (chosen === null) { e.currentTarget.style.borderColor = "var(--secondary)"; } }}
             onMouseLeave={e => { if (chosen === null) { e.currentTarget.style.borderColor = "var(--border)"; } }}
           >

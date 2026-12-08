@@ -7,10 +7,7 @@ import { BookOpen, GameController, Globe, ArrowUpRight, Heart } from "@phosphor-
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import PosterHeading from "@/components/layout/PosterHeading";
-import VideoCard from "@/components/video/VideoCard";
-import GameCard from "@/components/games/GameCard";
 import DeviHero from "@/components/home/DeviHero";
-import { VIDEOS, GAMES } from "@/lib/data";
 
 // ─── Stats
 const STATS = [
@@ -22,7 +19,7 @@ const STATS = [
 // ─── Framework steps – colours rotate: Sindoor, Indigo, Haldi, Deep teal
 const JOURNEY = [
   { step: "01", key: "Know", desc: "Access quality content in Kannada, Hindi, and English.", color: "#C4452E" },
-  { step: "02", key: "Access", desc: "No barriers. No login. Learn instantly.", color: "#2F4A73" },
+  { step: "02", key: "Access", desc: "No barriers. Learn instantly.", color: "#2F4A73" },
   { step: "03", key: "Empower", desc: "Build skills through videos and interactive games.", color: "#E2A93B" },
   { step: "04", key: "Champion", desc: "Help bridge India's education gap together.", color: "#3F6E68" },
 ];
@@ -30,9 +27,6 @@ const JOURNEY = [
 const ease = [0.16, 1, 0.3, 1] as const;
 
 export default function HomePage() {
-  const featured = VIDEOS.slice(0, 6);
-  const featuredGames = GAMES.slice(0, 3);
-
   return (
     <div className="min-h-screen relative z-0" style={{ color: "var(--ink)" }}>
       <Navbar />
@@ -112,38 +106,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ═══════════════════════════ FEATURED VIDEOS */}
-      <section className="py-20 border-t-[1.5px]" style={{ borderColor: "var(--ink)" }}>
-        <div className="container-xl">
-          <PosterHeading
-            index="03"
-            eyebrow="Multilingual library"
-            title="Learn in your"
-            accent="language."
-            action={{ href: "/videos", label: "View all videos" }}
-          />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featured.map((v, i) => <VideoCard key={v.id} video={v} index={i} />)}
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════ GAMES */}
-      <section className="py-20 border-t-[1.5px]" style={{ borderColor: "var(--ink)" }}>
-        <div className="container-xl">
-          <PosterHeading
-            index="04"
-            eyebrow="Interactive learning"
-            title="Games that"
-            accent="teach."
-            action={{ href: "/games", label: "All games" }}
-          />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featuredGames.map((g, i) => <GameCard key={g.id} game={g} index={i} />)}
-          </div>
-        </div>
-      </section>
-
       {/* ═══════════════════════════ MISSION CTA – sindoor poster */}
       <section className="pt-10 pb-24">
         <div className="container-xl">
@@ -169,7 +131,7 @@ export default function HomePage() {
             />
             <div className="relative max-w-3xl">
               <span className="poster-eyebrow mb-6" style={{ borderColor: "#F7EFE3", color: "#F7EFE3" }}>
-                <b>05</b>
+                <b>03</b>
                 Our mission
               </span>
               <h2 className="font-poster mb-6" style={{ color: "#F7EFE3", fontSize: "clamp(2.25rem, 5.5vw, 4.5rem)" }}>
