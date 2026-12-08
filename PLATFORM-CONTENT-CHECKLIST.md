@@ -20,12 +20,12 @@ Legend: `[ ]` to do · `[x]` done (branch `homepage-hero-navbar-updates`) · ❓
 - [x] Removed Devi's speech-bubble line "Everything here is free. No sign-up!" to match the removed free/no-sign-up messaging.
 
 ### Scrolling ribbon (dark band: "12+ VIDEOS * 5 GAMES * OPEN ACCESS * FOR EVERY CHILD * INDIA")
-- [ ] Remove the ribbon. ❓ *The strike line covers the whole band. Remove it completely, or keep "INDIA"?*
+- [x] Remove the ribbon completely (confirmed).
 
 ### Section 01 – "At a glance"
-- [ ] Remove the heading "EVERYTHING HERE IS FREE." and its "No sign-up" sticker. ❓ *What heading should replace it, or should the section have no heading?*
-- [ ] Change "12+ Educational videos" to **9**.
-- [ ] Remove the "∞ Free. Always." card.
+- [x] Remove the heading "EVERYTHING HERE IS FREE." and its "No sign-up" sticker. *(Only the "01 At a glance" label is left above the cards.)*
+- [x] Change "12+ Educational videos" to **9**.
+- [x] Remove the "∞ Free. Always." card. *(The 3 remaining cards now fill the row.)*
 - [ ] ❓ *Games count still says 5. With 4 existing + 2 new games it would be 6. Which number is right?*
 
 ### Section 02 – "From awareness to impact" (Know / Access / Empower / Champion)

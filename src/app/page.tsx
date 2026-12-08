@@ -3,7 +3,7 @@
 import { motion } from "motion/react";
 import Link from "next/link";
 import Image from "next/image";
-import { BookOpen, GameController, Globe, ShieldCheck, ArrowUpRight, Heart } from "@phosphor-icons/react";
+import { BookOpen, GameController, Globe, ArrowUpRight, Heart } from "@phosphor-icons/react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import PosterHeading from "@/components/layout/PosterHeading";
@@ -12,18 +12,11 @@ import GameCard from "@/components/games/GameCard";
 import DeviHero from "@/components/home/DeviHero";
 import { VIDEOS, GAMES } from "@/lib/data";
 
-// ─── Marquee data
-const MARQUEE_ITEMS = [
-  "Kannada", "Hindi", "English", "Free Forever", "No Registration",
-  "12+ Videos", "5 Games", "Open Access", "For Every Child", "India",
-];
-
 // ─── Stats
 const STATS = [
-  { value: "12+", label: "Educational videos", icon: BookOpen },
+  { value: "9", label: "Educational videos", icon: BookOpen },
   { value: "5", label: "Interactive games", icon: GameController },
   { value: "3", label: "Languages", icon: Globe },
-  { value: "∞", label: "Free. Always.", icon: ShieldCheck },
 ];
 
 // ─── Framework steps – colours rotate: Sindoor, Indigo, Haldi, Deep teal
@@ -47,35 +40,11 @@ export default function HomePage() {
       {/* ═══════════════════════════ HERO – Devi poster */}
       <DeviHero />
 
-      {/* ═══════════════════════════ MARQUEE – inverted ink strip */}
-      <section
-        className="py-4 overflow-hidden border-y-[1.5px]"
-        style={{ backgroundColor: "var(--ink)", borderColor: "var(--ink)" }}
-        aria-label="Highlights"
-      >
-        <div className="flex gap-10">
-          {[0, 1].map((clone) => (
-            <div key={clone} className="marquee-track flex gap-10 shrink-0" aria-hidden={clone === 1}>
-              {MARQUEE_ITEMS.map((item, i) => (
-                <span
-                  key={i}
-                  className="font-poster flex items-center gap-10 whitespace-nowrap text-xl md:text-2xl"
-                  style={{ color: "var(--bg)" }}
-                >
-                  {item}
-                  <span aria-hidden style={{ color: "var(--haldi)" }}>✱</span>
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* ═══════════════════════════ STATS */}
       <section id="explore" className="py-20 scroll-mt-24">
         <div className="container-xl">
-          <PosterHeading index="01" eyebrow="At a glance" title="Everything here" accent="is free." stamp="No sign-up" />
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <PosterHeading index="01" eyebrow="At a glance" />
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {STATS.map((stat, i) => {
               const lead = i === 0;
               return (

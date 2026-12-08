@@ -18,8 +18,8 @@ export default function PosterHeading({
 }: {
   index: string;
   eyebrow: string;
-  /** Headline; `accent` (if given) is set on its own line in sindoor. */
-  title: string;
+  /** Headline; `accent` (if given) is set on its own line in sindoor. Omit for an eyebrow-only heading. */
+  title?: string;
   accent?: string;
   stamp?: string;
   action?: { href: string; label: string };
@@ -45,6 +45,7 @@ export default function PosterHeading({
           <b>{index}</b>
           {eyebrow}
         </motion.span>
+        {title && (
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -67,7 +68,8 @@ export default function PosterHeading({
             </span>
           )}
         </motion.div>
-        {stamp && (
+        )}
+        {title && stamp && (
           <span className="poster-stamp mt-4 md:hidden" style={{ color: "var(--ink)" }}>
             {stamp}
           </span>
