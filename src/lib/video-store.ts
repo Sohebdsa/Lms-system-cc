@@ -4,13 +4,24 @@ import { useState, useEffect } from "react";
 import { VIDEOS as DEFAULT_VIDEOS } from "@/lib/data";
 import type { Video } from "@/types";
 
-const STORAGE_KEY = "bridged_videos_v1";
+// The key carries a fingerprint of the built-in list, so when VIDEOS in data.ts
+// changes, browsers start fresh instead of showing their old saved copy.
+function fingerprint(s: string) {
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+  return (h >>> 0).toString(36);
+}
+const STORAGE_KEY = `bridged_videos_${fingerprint(JSON.stringify(DEFAULT_VIDEOS))}`;
 
 export function getStoredVideos(): Video[] {
   if (typeof window === "undefined") return DEFAULT_VIDEOS;
   try {
     const data = localStorage.getItem(STORAGE_KEY);
     if (!data) {
+      // Drop copies saved under older keys.
+      Object.keys(localStorage)
+        .filter((k) => k.startsWith("bridged_videos_") && k !== STORAGE_KEY)
+        .forEach((k) => localStorage.removeItem(k));
       localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_VIDEOS));
       return DEFAULT_VIDEOS;
     }

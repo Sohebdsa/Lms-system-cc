@@ -67,22 +67,16 @@ export default function Navbar() {
           }}
         >
           <div className="flex items-center justify-between gap-3 pl-3 pr-2 py-2">
-            {/* Logo + wordmark */}
-            <Link href="/" className="group flex items-center gap-2 shrink-0" aria-label="Collective Consciousness, home">
-              <span
-                className="grid place-items-center w-10 h-10 rounded-full border-[1.5px] overflow-hidden transition-transform duration-300 group-hover:-rotate-12"
-                style={{ borderColor: "var(--text)", backgroundColor: "#FFFBF3" }}
-              >
-                <Image src="/CCLOGOONLY.png" alt="" width={36} height={36} className="object-contain w-8 h-8" priority />
-              </span>
-              <span
-                className="leading-[0.92] uppercase tracking-[-0.02em] text-[13px] sm:text-[15px]"
-                style={{ fontFamily: "var(--font-archivo), 'Arial Black', sans-serif", color: "var(--text)" }}
-              >
-                Collective
-                <br />
-                <span style={{ color: SINDOOR }}>Consciousness</span>
-              </span>
+            {/* Official Collective Consciousness logo (icon + wordmark) */}
+            <Link href="/" className="shrink-0 pl-1" aria-label="Collective Consciousness, home">
+              <Image
+                src="/cc-logo.png"
+                alt="Collective Consciousness"
+                width={1200}
+                height={244}
+                className="h-8 sm:h-10 w-auto"
+                priority
+              />
             </Link>
 
             {/* Desktop links: numbered like the poster's index pill */}

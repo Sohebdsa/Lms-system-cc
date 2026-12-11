@@ -510,3 +510,23 @@
     background-size: 64px 64px;
   }
 }
+
+/* Video player progress track (VideoPlayer.tsx). The filled part is painted by an inline gradient. */
+.cc-progress {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 10px;
+  border-radius: 999px;
+  border: 1.5px solid #3A2420;
+  cursor: pointer;
+}
+.cc-progress:focus-visible { outline: 2px solid #3A2420; outline-offset: 3px; }
+.cc-progress::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: #FFFBF3; border: 1.5px solid #3A2420;
+}
+.cc-progress::-moz-range-thumb {
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #FFFBF3; border: 1.5px solid #3A2420;
+}

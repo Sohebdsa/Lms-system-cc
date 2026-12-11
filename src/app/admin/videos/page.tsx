@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import Image from "next/image";
+import VideoThumb from "@/components/video/VideoThumb";
 import {
   Plus, Pencil, Trash, Eye, Clock, MagnifyingGlass, X, Check,
   UploadSimple, Play, VideoCamera, Sparkle, Link as LinkIcon
@@ -247,7 +247,7 @@ export default function AdminVideosPage() {
                   <td className="px-5 py-3.5">
                     <div className="flex items-center gap-3">
                       <div className="relative w-16 h-10 rounded-xl overflow-hidden shrink-0 border" style={{ borderColor: "var(--border)", backgroundColor: "var(--bg)" }}>
-                        <Image src={video.thumbnailUrl} alt={video.title} fill className="object-cover" />
+                        <VideoThumb video={video} title={video.title} sizes="64px" compact />
                       </div>
                       <div className="min-w-0 max-w-xs">
                         <p className="text-sm font-bold truncate" style={{ color: "var(--text)" }}>{video.title}</p>

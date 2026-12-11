@@ -8,7 +8,8 @@ Legend: `[ ]` to do · `[x]` done (branch `homepage-hero-navbar-updates`) · ❓
 ## 1. Home page
 
 ### Top / Navbar
-- [ ] 📦 Replace the logo with the correct organisation logo. *(We need the final logo file. Is it one of `public/CCLogo.png`, `CCLOGOONLY.png`, `CCLogowhitebg.png`, or a new one?)*
+- [x] Replace the logo with the official Collective Consciousness logo (gold infinity hands + teal name), from the client's file. Used in the navbar, the footer (on a cream card so the gold shows on yellow) and as the browser tab icon.
+- ✅ Brand colours (coral / peach / blue) and the devi logo: not applied for now (logo only, confirmed).
 - [x] Remove the orange "Start learning" pill button on the right of the navbar. *(Also removed the matching "Start learning free" button in the mobile menu.)*
 - [x] In the thin strip under the navbar: remove the red item on the left, "(VIDEOS/GAMES)" and the "• BANGALORE, INDIA" item. Keep "KANNADA · HINDI · ENGLISH".
 
@@ -112,9 +113,15 @@ Clarifications / material:
 ---
 
 ## 4. Videos tab
-- [ ] Remove current sample videos when the real ones arrive.
-- 📦 P4G to provide the placeholder videos (links or files) — 9 videos to match the home page count. Include title (English / Kannada / Hindi), language, and thumbnail if possible.
+- [x] Added the first real placeholder video from P4G: "Pregnancy and Pregnancy Prevention" (video 8), with a cover image taken from the video.
+- [x] The other 8 are sample school videos (kept for now, confirmed). They now have designed covers (subject colour + character) instead of random photos. Total is 9, matching the home page.
+- [x] New video player in the site style: big play button, time shown, progress bar that works with touch and keyboard, mute and full screen.
+- [x] Removed "free" from the page label ("9 lessons"). New videos show a "New" tag instead of "0 views".
+- [x] Videos added in the admin now open on their own page (before, they showed "not found").
+- [ ] 📦 The other 8 real videos from P4G. Each replaces one sample video.
+- ❓ For "Pregnancy and Pregnancy Prevention": confirm the age group (shown as "Teens"), the subject name "Health & Hygiene", and the Hindi and Kannada titles.
 - ❓ Do these go in through the admin panel (P4G uploads), or should we add them?
+- ❓ Where should the real videos be hosted? Right now the video file sits inside the website. That is fine for one or two short videos, but 9 full videos should go on a video host (e.g. YouTube unlisted, Vimeo, or cloud storage).
 
 ---
 

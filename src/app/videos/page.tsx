@@ -20,7 +20,7 @@ const LANG_OPTS: { value: LangFilter; label: string }[] = [
 ];
 
 export default function VideosPage() {
-  const { videos } = useVideos();
+  const { videos, loaded } = useVideos();
   const [langFilter, setLangFilter] = useState<LangFilter>("all");
   const [subjectFilter, setSubjectFilter] = useState("all");
   const [search, setSearch] = useState("");
@@ -49,7 +49,7 @@ export default function VideosPage() {
             index="02"
             eyebrow="Multilingual library"
             title="Videos"
-            stamp={`${videos.length} free lessons`}
+            stamp={loaded ? `${videos.length} lessons` : undefined}
           />
 
           {/* Filters */}

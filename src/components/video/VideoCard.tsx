@@ -2,9 +2,9 @@
 
 import { motion } from "motion/react";
 import Link from "next/link";
-import Image from "next/image";
 import { Play, Eye, Clock, ArrowUpRight } from "@phosphor-icons/react";
 import type { Video } from "@/types";
+import VideoThumb from "@/components/video/VideoThumb";
 import { useLanguage } from "@/lib/language-context";
 import { formatDuration, formatViews, getVideoTitle } from "@/lib/data";
 
@@ -33,12 +33,11 @@ export default function VideoCard({ video, index = 0 }: { video: Video; index?: 
         <article data-perch="" className="poster-card poster-card-hover relative h-full overflow-hidden flex flex-col">
           {/* Thumbnail */}
           <div className="relative aspect-video overflow-hidden border-b-[1.5px]" style={{ borderColor: "var(--ink)", backgroundColor: "var(--border)" }}>
-            <Image
-              src={video.thumbnailUrl}
-              alt={title}
-              fill
+            <VideoThumb
+              video={video}
+              title={title}
               priority={index < 3}
-              className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+              className="transition-transform duration-500 group-hover:scale-[1.04]"
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             />
 
@@ -80,11 +79,16 @@ export default function VideoCard({ video, index = 0 }: { video: Video; index?: 
               {title}
             </h3>
 
-            <div className="mt-auto flex items-center justify-between pt-3 border-t-[1.5px] border-dashed" style={{ borderColor: "color-mix(in srgb, var(--ink) 25%, transparent)" }}>
-              <span className="flex items-center gap-1 text-[11px] font-semibold" style={{ color: "var(--muted)" }}>
-                <Eye size={12} />
-                {formatViews(video.views)}
-              </span>
+            <div className="mt-auto flex items-center justify-between gap-3 pt-3 border-t-[1.5px] border-dashed" style={{ borderColor: "color-mix(in srgb, var(--ink) 25%, transparent)" }}>
+              {/* New videos have no views yet: show a "New" tag instead of "0" */}
+              {video.views > 0 ? (
+                <span className="flex items-center gap-1 text-[11px] font-semibold" style={{ color: "var(--muted)" }}>
+                  <Eye size={12} />
+                  {formatViews(video.views)}
+                </span>
+              ) : (
+                <span className="poster-tag">New</span>
+              )}
               <span className="flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider" style={{ color: "var(--ink)" }}>
                 <span className="poster-link">Watch</span>
                 <ArrowUpRight size={12} weight="bold" className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />

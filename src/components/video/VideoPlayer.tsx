@@ -1,137 +1,159 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Play, Pause, SpeakerHigh, SpeakerX, ArrowsOut } from "@phosphor-icons/react";
+import { useRef, useState } from "react";
+import { Play, Pause, SpeakerHigh, SpeakerX, ArrowsOut, ArrowCounterClockwise } from "@phosphor-icons/react";
 import type { Video } from "@/types";
-import { getVideoTitle } from "@/lib/data";
+import { formatDuration, getVideoTitle } from "@/lib/data";
 import { useLanguage } from "@/lib/language-context";
+
+/* Poster-style video player: cream control bar with ink outlines and a haldi
+   progress track, matching the rest of the site. Big round buttons so young
+   children can tap them easily. */
 
 interface VideoPlayerProps {
   video: Video;
   onViewTracked?: () => void;
 }
 
+const INK = "#3A2420";
+const HALDI = "#E2A93B";
+const CREAM = "#FFFBF3";
+
 export default function VideoPlayer({ video, onViewTracked }: VideoPlayerProps) {
   const { language } = useLanguage();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
+  const [ended, setEnded] = useState(false);
   const [muted, setMuted] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const [time, setTime] = useState(0);
+  const [length, setLength] = useState(video.duration);
   const [viewTracked, setViewTracked] = useState(false);
   const title = getVideoTitle(video, language);
 
   const togglePlay = () => {
-    if (!videoRef.current) return;
-    if (playing) {
-      videoRef.current.pause();
-    } else {
-      videoRef.current.play();
-    }
-    setPlaying(!playing);
+    const el = videoRef.current;
+    if (!el) return;
+    if (el.paused) void el.play();
+    else el.pause();
   };
 
   const toggleMute = () => {
-    if (!videoRef.current) return;
-    videoRef.current.muted = !muted;
-    setMuted(!muted);
-  };
-
-  const handleFullscreen = () => {
-    videoRef.current?.requestFullscreen();
+    const el = videoRef.current;
+    if (!el) return;
+    el.muted = !el.muted;
+    setMuted(el.muted);
   };
 
   const handleTimeUpdate = () => {
-    if (!videoRef.current) return;
-    const pct = (videoRef.current.currentTime / videoRef.current.duration) * 100;
-    setProgress(pct);
-
-    // Track view at 10% watch
-    if (pct > 10 && !viewTracked) {
+    const el = videoRef.current;
+    if (!el) return;
+    setTime(el.currentTime);
+    // Count a view once 10% has been watched.
+    if (!viewTracked && el.duration && el.currentTime / el.duration > 0.1) {
       setViewTracked(true);
       onViewTracked?.();
     }
   };
 
-  const handleSeek = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!videoRef.current) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const pct = x / rect.width;
-    videoRef.current.currentTime = pct * videoRef.current.duration;
+  const seek = (value: number) => {
+    const el = videoRef.current;
+    if (!el) return;
+    el.currentTime = value;
+    setTime(value);
   };
 
+  const pct = length ? Math.min(100, (time / length) * 100) : 0;
+
   return (
-    <div className="rounded-3xl overflow-hidden bg-black shadow-xl" style={{ border: "2px solid var(--border)" }}>
-      {/* Video */}
-      <div className="relative aspect-video bg-black group">
+    <div style={{ backgroundColor: CREAM }}>
+      <div className="relative aspect-video bg-black">
         <video
           ref={videoRef}
           src={video.videoUrl}
-          className="w-full h-full object-contain"
+          poster={video.thumbnailUrl || undefined}
+          preload="metadata"
+          playsInline
+          className="w-full h-full object-contain cursor-pointer"
+          onClick={togglePlay}
+          onLoadedMetadata={(e) => setLength(e.currentTarget.duration || video.duration)}
           onTimeUpdate={handleTimeUpdate}
-          onPlay={() => setPlaying(true)}
+          onPlay={() => {
+            setPlaying(true);
+            setEnded(false);
+          }}
           onPause={() => setPlaying(false)}
-          onEnded={() => setPlaying(false)}
+          onEnded={() => {
+            setPlaying(false);
+            setEnded(true);
+          }}
           aria-label={title}
         />
 
-        {/* Center play button overlay */}
+        {/* Big centre button while paused */}
         {!playing && (
           <button
+            type="button"
             onClick={togglePlay}
-            className="absolute inset-0 flex items-center justify-center group-hover:bg-black/30 transition-colors"
-            aria-label="Play video"
+            className="group absolute inset-0 grid place-items-center bg-black/15 hover:bg-black/25 transition-colors"
+            aria-label={ended ? "Watch again" : "Play video"}
           >
-            <div className="w-20 h-20 rounded-full btn-coral flex items-center justify-center shadow-2xl hover:scale-105 active:scale-95 transition-transform text-white">
-              <Play size={36} weight="fill" className="ml-1" />
-            </div>
+            <span
+              className="grid place-items-center w-20 h-20 md:w-24 md:h-24 rounded-full border-[1.5px] transition-transform duration-300 group-hover:scale-105 group-active:scale-95"
+              style={{ backgroundColor: HALDI, borderColor: INK, color: INK, boxShadow: `4px 4px 0 ${INK}` }}
+            >
+              {ended ? <ArrowCounterClockwise size={36} weight="bold" /> : <Play size={38} weight="fill" className="ml-1" />}
+            </span>
           </button>
         )}
       </div>
 
       {/* Controls */}
-      <div className="bg-neutral-900 px-5 pt-3 pb-4">
-        {/* Progress bar */}
-        <div
-          className="h-1.5 bg-neutral-800 rounded-full cursor-pointer mb-3.5 hover:h-2 transition-all duration-150"
-          onClick={handleSeek}
-          role="slider"
-          aria-label="Video progress"
-          aria-valuenow={Math.round(progress)}
-          aria-valuemin={0}
-          aria-valuemax={100}
+      <div className="flex items-center gap-3 px-4 py-3 border-t-[1.5px]" style={{ borderColor: INK, color: INK }}>
+        <button
+          type="button"
+          onClick={togglePlay}
+          className="grid place-items-center w-11 h-11 shrink-0 rounded-full border-[1.5px] transition-transform active:scale-95"
+          style={{ borderColor: INK, backgroundColor: HALDI }}
+          aria-label={playing ? "Pause" : "Play"}
         >
-          <div
-            className="h-full rounded-full transition-none"
-            style={{ width: `${progress}%`, backgroundColor: "var(--primary)" }}
-          />
-        </div>
+          {playing ? <Pause size={18} weight="fill" /> : <Play size={18} weight="fill" className="ml-0.5" />}
+        </button>
 
-        {/* Control buttons */}
-        <div className="flex items-center gap-3 text-white">
-          <button
-            onClick={togglePlay}
-            className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors active:scale-95"
-            aria-label={playing ? "Pause" : "Play"}
-          >
-            {playing ? <Pause size={17} weight="fill" /> : <Play size={17} weight="fill" />}
-          </button>
-          <button
-            onClick={toggleMute}
-            className="p-2 rounded-xl hover:bg-white/10 text-neutral-300 hover:text-white transition-colors active:scale-95"
-            aria-label={muted ? "Unmute" : "Mute"}
-          >
-            {muted ? <SpeakerX size={17} /> : <SpeakerHigh size={17} />}
-          </button>
-          <div className="flex-1" />
-          <button
-            onClick={handleFullscreen}
-            className="p-2 rounded-xl hover:bg-white/10 text-neutral-300 hover:text-white transition-colors"
-            aria-label="Fullscreen"
-          >
-            <ArrowsOut size={17} />
-          </button>
-        </div>
+        <span className="text-[12px] font-extrabold tabular-nums shrink-0">
+          {formatDuration(Math.floor(time))} <span style={{ color: "var(--muted)" }}>/ {formatDuration(Math.floor(length))}</span>
+        </span>
+
+        {/* Progress: a native range input so it works with keyboard and touch */}
+        <input
+          type="range"
+          min={0}
+          max={length || 0}
+          step={0.1}
+          value={time}
+          onChange={(e) => seek(Number(e.target.value))}
+          aria-label="Video progress"
+          className="cc-progress flex-1 min-w-0"
+          style={{ background: `linear-gradient(to right, ${HALDI} ${pct}%, color-mix(in srgb, ${INK} 12%, transparent) ${pct}%)` }}
+        />
+
+        <button
+          type="button"
+          onClick={toggleMute}
+          className="grid place-items-center w-10 h-10 shrink-0 rounded-full border-[1.5px] transition-colors hover:bg-[color-mix(in_srgb,#E2A93B_30%,transparent)]"
+          style={{ borderColor: INK }}
+          aria-label={muted ? "Unmute" : "Mute"}
+        >
+          {muted ? <SpeakerX size={17} weight="bold" /> : <SpeakerHigh size={17} weight="bold" />}
+        </button>
+        <button
+          type="button"
+          onClick={() => videoRef.current?.requestFullscreen()}
+          className="grid place-items-center w-10 h-10 shrink-0 rounded-full border-[1.5px] transition-colors hover:bg-[color-mix(in_srgb,#E2A93B_30%,transparent)]"
+          style={{ borderColor: INK }}
+          aria-label="Full screen"
+        >
+          <ArrowsOut size={17} weight="bold" />
+        </button>
       </div>
     </div>
   );

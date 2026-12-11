@@ -6,6 +6,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import VideoPlayer from "@/components/video/VideoPlayer";
 import VideoCard from "@/components/video/VideoCard";
+import { useVideos } from "@/lib/video-store";
 import { VIDEOS, getVideoTitle, getVideoDescription, formatDuration, formatViews } from "@/lib/data";
 import { useLanguage } from "@/lib/language-context";
 import { Eye, Clock, ArrowLeft } from "@phosphor-icons/react";
@@ -22,13 +23,20 @@ const LANG_LABELS: Record<string, string> = { en: "English", hi: "हिंद�
 export default function VideoPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const { language, t } = useLanguage();
-  const video = VIDEOS.find((v) => v.id === id);
+  // Read from the store so videos added in the admin open too; fall back to the
+  // built-in list on the first render, before the store has loaded.
+  const { videos, loaded } = useVideos();
+  const all = loaded ? videos : VIDEOS;
+  const video = all.find((v) => v.id === id);
 
-  if (!video) notFound();
+  if (!video) {
+    if (loaded) notFound();
+    return null;
+  }
 
   const title = getVideoTitle(video, language);
   const description = getVideoDescription(video, language);
-  const related = VIDEOS.filter((v) => v.id !== id && (v.subject === video.subject || v.language === video.language)).slice(0, 4);
+  const related = all.filter((v) => v.id !== id && (v.subject === video.subject || v.language === video.language)).slice(0, 4);
 
   return (
     <div className="min-h-screen relative z-0" style={{ color: "var(--ink)" }}>
@@ -59,10 +67,12 @@ export default function VideoPage({ params }: { params: Promise<{ id: string }> 
                 </h1>
 
                 <div className="flex items-center gap-6 text-xs font-extrabold uppercase tracking-wider mb-6" style={{ color: "var(--muted)" }}>
-                  <span className="flex items-center gap-1.5">
-                    <Eye size={15} weight="bold" style={{ color: "var(--sindoor)" }} />
-                    {formatViews(video.views)} {t("video.views")}
-                  </span>
+                  {video.views > 0 && (
+                    <span className="flex items-center gap-1.5">
+                      <Eye size={15} weight="bold" style={{ color: "var(--sindoor)" }} />
+                      {formatViews(video.views)} {t("video.views")}
+                    </span>
+                  )}
                   <span className="flex items-center gap-1.5">
                     <Clock size={15} weight="bold" style={{ color: "var(--haldi)" }} />
                     {formatDuration(video.duration)} {t("minutes")}
