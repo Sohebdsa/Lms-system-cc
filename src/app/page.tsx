@@ -12,7 +12,7 @@ import DeviHero from "@/components/home/DeviHero";
 // ─── Stats
 const STATS = [
   { value: "9", label: "Educational videos", icon: BookOpen },
-  { value: "5", label: "Interactive games", icon: GameController },
+  { value: "6", label: "Interactive games", icon: GameController },
   { value: "3", label: "Languages", icon: Globe },
 ];
 

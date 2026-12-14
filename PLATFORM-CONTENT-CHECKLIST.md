@@ -62,17 +62,20 @@ Legend: `[ ]` to do · `[x]` done (branch `homepage-hero-navbar-updates`) · ❓
 ### Existing games
 - ❓ *The PDF lists the existing games as: Hygiene Run, Shopping Basket, Reproductive Puzzle, Period Lotto. **None of these are in the current platform.** Right now we have Picture Puzzle, Word Matching, Color Sort, Fruit Counter and Letter Scramble.*
   - 📦 *Do these 4 games already exist somewhere (links / code / files)? If yes, please share them. If no, we need a spec for each one, like the two below.*
-  - ❓ *Should the current 5 placeholder games be removed?*
+  - [x] *Removed the 5 placeholder games (Picture Puzzle, Word Matching, Color Sort, Fruit Counter, Letter Scramble).*
+  - [x] *The games page now lists the client's 6 games: **Myth Buster** (playable), and **Menstrual Products**, **Hygiene Run**, **Shopping Basket**, **Reproductive Puzzle** and **Period Lotto** with a "Coming soon" banner (in English, Hindi and Kannada). Each has a cover made from the site's character art.*
+  - ❓ *The short descriptions for Hygiene Run, Shopping Basket, Reproductive Puzzle and Period Lotto are our guesses from the names. Please send the real ones.*
 
 ### New game 1 – Myth Buster (also called "Myth Detective")
-- [ ] Welcome screen: title "MYTH BUSTER", intro text, START GAME button.
-- [ ] Instructions screen with a small swipe demo.
-- [ ] Main screen: one statement at a time, MYTH (left) / FACT (right) labels, score, lives left, progress.
-- [ ] Answer by swiping (left = Myth, right = Fact) **or** by two big buttons at the bottom.
-- [ ] Feedback after each answer: correct → green tick, "Correct! Well done!", explanation, add points. Wrong → show correct answer, explanation, lose a life.
-- [ ] Move on by itself after a short delay, or by tapping CONTINUE.
-- [ ] Time limit gets shorter: Level 1 (Q1–5) slow, Level 2 (Q6–10) medium, Level 3 (Q11–15) fast.
-- [ ] Game over after 3 wrong answers: show score, correct answers, number tried, message, PLAY AGAIN / EXIT GAME.
+*Built at `/games/myth-buster` with **draft** statements (20, in English, Hindi and Kannada) until the client sends the final list. Details, test results and our assumed answers to the questions below: `src/components/games/myth-buster/MYTH-BUSTER.md`.*
+- [x] Welcome screen: title "MYTH BUSTER", intro text, START GAME button.
+- [x] Instructions screen with a small swipe demo.
+- [x] Main screen: one statement at a time, MYTH (left) / FACT (right) labels, score, lives left, progress.
+- [x] Answer by swiping (left = Myth, right = Fact) **or** by two big buttons at the bottom.
+- [x] Feedback after each answer: correct → green tick, "Correct! Well done!", explanation, add points. Wrong → show correct answer, explanation, lose a life.
+- [x] Move on by itself after a short delay, or by tapping CONTINUE.
+- [x] Time limit gets shorter: Level 1 (Q1–5) slow, Level 2 (Q6–10) medium, Level 3 (Q11–15) fast.
+- [x] Game over after 3 wrong answers: show score, correct answers, number tried, message, PLAY AGAIN / EXIT GAME.
 
 Clarifications / material:
 - ❓ Final name: "Myth Buster" or "Myth Detective"?

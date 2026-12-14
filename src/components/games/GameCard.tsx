@@ -3,9 +3,10 @@
 import { motion } from "motion/react";
 import Link from "next/link";
 import Image from "next/image";
-import { GameController, Users, Lightning, ArrowUpRight } from "@phosphor-icons/react";
+import { GameController, Users, Lightning, ArrowUpRight, Hourglass } from "@phosphor-icons/react";
 import type { Game } from "@/types";
 import { formatViews } from "@/lib/data";
+import { useLanguage } from "@/lib/language-context";
 
 // Aangan difficulty colours
 export const DIFFICULTY = {
@@ -16,6 +17,8 @@ export const DIFFICULTY = {
 
 export default function GameCard({ game, index = 0 }: { game: Game; index?: number }) {
   const diff = DIFFICULTY[game.difficulty];
+  const { t } = useLanguage();
+  const soon = !!game.comingSoon;
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}
@@ -32,7 +35,7 @@ export default function GameCard({ game, index = 0 }: { game: Game; index?: numb
               src={game.thumbnail}
               alt={game.title}
               fill
-              className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+              className={`object-cover transition-transform duration-500 group-hover:scale-[1.04] ${soon ? "grayscale-[35%]" : ""}`}
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             />
             <span
@@ -41,6 +44,14 @@ export default function GameCard({ game, index = 0 }: { game: Game; index?: numb
             >
               {diff.label}
             </span>
+
+            {soon && (
+              <div className="absolute inset-x-0 bottom-0 z-20 flex items-center justify-center gap-1.5 py-2 border-t-[1.5px] text-xs font-extrabold uppercase tracking-wider"
+                style={{ backgroundColor: "var(--sindoor)", borderColor: "#3A2420", color: "#FFFBF3" }}>
+                <Hourglass size={14} weight="fill" />
+                {t("games.comingSoon")}
+              </div>
+            )}
 
             <div className="absolute inset-0 z-10 grid place-items-center opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 bg-black/10">
               <span
@@ -63,17 +74,19 @@ export default function GameCard({ game, index = 0 }: { game: Game; index?: numb
 
             <div className="mt-auto flex items-center justify-between pt-3 border-t-[1.5px] border-dashed" style={{ borderColor: "color-mix(in srgb, var(--ink) 25%, transparent)" }}>
               <div className="flex items-center gap-3 text-[11px] font-semibold" style={{ color: "var(--muted)" }}>
-                <span className="flex items-center gap-1">
-                  <Users size={12} />
-                  {formatViews(game.plays)}
-                </span>
+                {!soon && (
+                  <span className="flex items-center gap-1">
+                    <Users size={12} />
+                    {formatViews(game.plays)}
+                  </span>
+                )}
                 <span className="flex items-center gap-1">
                   <Lightning size={12} />
                   {game.ageRange}y
                 </span>
               </div>
               <span className="flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider" style={{ color: "var(--ink)" }}>
-                <span className="poster-link">Play</span>
+                <span className="poster-link">{soon ? t("games.soon") : "Play"}</span>
                 <ArrowUpRight size={12} weight="bold" className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </span>
             </div>
