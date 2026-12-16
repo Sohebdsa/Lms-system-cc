@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Play, Pause, SpeakerHigh, SpeakerX, ArrowsOut, ArrowCounterClockwise } from "@phosphor-icons/react";
+import Image from "next/image";
+import { Play, Pause, SpeakerHigh, SpeakerX, ArrowsOut, ArrowCounterClockwise, Hourglass } from "@phosphor-icons/react";
 import type { Video } from "@/types";
 import { formatDuration, getVideoTitle } from "@/lib/data";
 import { useLanguage } from "@/lib/language-context";
@@ -20,6 +21,31 @@ const HALDI = "#E2A93B";
 const CREAM = "#FFFBF3";
 
 export default function VideoPlayer({ video, onViewTracked }: VideoPlayerProps) {
+  // Prototype: videos without a file show only their cover image.
+  if (!video.videoUrl) return <VideoCover video={video} />;
+  return <Player video={video} onViewTracked={onViewTracked} />;
+}
+
+function VideoCover({ video }: { video: Video }) {
+  const { language, t } = useLanguage();
+  const title = getVideoTitle(video, language);
+  return (
+    <div className="relative aspect-video" style={{ backgroundColor: "var(--surface)" }}>
+      {video.thumbnailUrl && (
+        <Image src={video.thumbnailUrl} alt={title} fill priority sizes="(max-width: 1024px) 100vw, 66vw" className="object-cover" />
+      )}
+      <div
+        className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 py-2.5 border-t-[1.5px] text-sm font-extrabold uppercase tracking-wider"
+        style={{ backgroundColor: "var(--sindoor)", borderColor: INK, color: CREAM }}
+      >
+        <Hourglass size={16} weight="fill" />
+        {t("video.comingSoon")}
+      </div>
+    </div>
+  );
+}
+
+function Player({ video, onViewTracked }: VideoPlayerProps) {
   const { language } = useLanguage();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);

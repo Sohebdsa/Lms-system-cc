@@ -5,7 +5,8 @@ export const GRADES = ["Grade 1", "Grade 2", "Grade 3", "Grade 4", "Grade 5", "G
 
 // The 9 videos from P4G (client videos 0-8), in the client's order. They are in English;
 // the Hindi/Kannada titles and descriptions, and the grade/age, need client confirmation.
-// Source files are in /videos (not committed); public/videos holds 720p web copies.
+// Prototype: only the cover images are hosted (public/videos/*.jpg). The videos are not
+// played until there is a real video host; the source files are in /videos (not committed).
 export const VIDEOS: Video[] = [
   {
     id: "v-reproductive-parts",
@@ -19,7 +20,7 @@ export const VIDEOS: Video[] = [
     subject: "Health & Hygiene",
     grade: "Teens",
     thumbnailUrl: "/videos/reproductive-parts.jpg",
-    videoUrl: "/videos/reproductive-parts.mp4",
+    videoUrl: "",
     duration: 278,
     views: 0,
     avgWatchDuration: 0,
@@ -38,7 +39,7 @@ export const VIDEOS: Video[] = [
     subject: "Health & Hygiene",
     grade: "Teens",
     thumbnailUrl: "/videos/puberty.jpg",
-    videoUrl: "/videos/puberty.mp4",
+    videoUrl: "",
     duration: 126,
     views: 0,
     avgWatchDuration: 0,
@@ -57,7 +58,7 @@ export const VIDEOS: Video[] = [
     subject: "Health & Hygiene",
     grade: "Teens",
     thumbnailUrl: "/videos/menstrual-cycle.jpg",
-    videoUrl: "/videos/menstrual-cycle.mp4",
+    videoUrl: "",
     duration: 115,
     views: 0,
     avgWatchDuration: 0,
@@ -76,7 +77,7 @@ export const VIDEOS: Video[] = [
     subject: "Health & Hygiene",
     grade: "Teens",
     thumbnailUrl: "/videos/menopause.jpg",
-    videoUrl: "/videos/menopause.mp4",
+    videoUrl: "",
     duration: 59,
     views: 0,
     avgWatchDuration: 0,
@@ -95,7 +96,7 @@ export const VIDEOS: Video[] = [
     subject: "Health & Hygiene",
     grade: "Teens",
     thumbnailUrl: "/videos/menstrual-products.jpg",
-    videoUrl: "/videos/menstrual-products.mp4",
+    videoUrl: "",
     duration: 144,
     views: 0,
     avgWatchDuration: 0,
@@ -114,7 +115,7 @@ export const VIDEOS: Video[] = [
     subject: "Health & Hygiene",
     grade: "Teens",
     thumbnailUrl: "/videos/menstrual-symptoms.jpg",
-    videoUrl: "/videos/menstrual-symptoms.mp4",
+    videoUrl: "",
     duration: 86,
     views: 0,
     avgWatchDuration: 0,
@@ -133,7 +134,7 @@ export const VIDEOS: Video[] = [
     subject: "Health & Hygiene",
     grade: "Teens",
     thumbnailUrl: "/videos/taboos-and-myths.jpg",
-    videoUrl: "/videos/taboos-and-myths.mp4",
+    videoUrl: "",
     duration: 82,
     views: 0,
     avgWatchDuration: 0,
@@ -152,7 +153,7 @@ export const VIDEOS: Video[] = [
     subject: "Health & Hygiene",
     grade: "Teens",
     thumbnailUrl: "/videos/non-menstruators.jpg",
-    videoUrl: "/videos/non-menstruators.mp4",
+    videoUrl: "",
     duration: 102,
     views: 0,
     avgWatchDuration: 0,
@@ -171,7 +172,7 @@ export const VIDEOS: Video[] = [
     subject: "Health & Hygiene",
     grade: "Teens",
     thumbnailUrl: "/videos/pregnancy-and-prevention.jpg",
-    videoUrl: "/videos/pregnancy-and-prevention.mp4",
+    videoUrl: "",
     duration: 132,
     views: 0,
     avgWatchDuration: 0,

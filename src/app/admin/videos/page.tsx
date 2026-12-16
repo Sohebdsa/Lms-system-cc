@@ -472,8 +472,7 @@ export default function AdminVideosPage() {
                     <label className="block mb-1" style={{ color: "var(--text)" }}>Video MP4 URL</label>
                     <input
                       type="text"
-                      required
-                      placeholder="/videos/my-video.mp4"
+                      placeholder="/videos/my-video.mp4 (optional)"
                       value={videoUrl}
                       onChange={(e) => setVideoUrl(e.target.value)}
                       className="w-full px-3.5 py-2.5 rounded-xl border text-xs font-mono focus:outline-none transition-colors"
