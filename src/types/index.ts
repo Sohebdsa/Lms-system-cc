@@ -31,6 +31,8 @@ export interface Game {
   plays: number;
   subjects: string[];
   languages: Language[];
+  /** Listed with a "Coming soon" banner; the game itself is not built yet. */
+  comingSoon?: boolean;
 }
 
 export interface AnalyticsData {

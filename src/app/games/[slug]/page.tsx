@@ -7,16 +7,13 @@ import Footer from "@/components/layout/Footer";
 import { DIFFICULTY } from "@/components/games/GameCard";
 import { GAMES, formatViews } from "@/lib/data";
 import { useLanguage } from "@/lib/language-context";
-import { ArrowLeft, Star, Users } from "@phosphor-icons/react";
+import { ArrowLeft, Star, Users, Hourglass } from "@phosphor-icons/react";
+import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 
 const GAME_COMPONENTS: Record<string, React.ComponentType> = {
-  "picture-puzzle": dynamic(() => import("@/components/games/PuzzleGame"), { ssr: false }),
-  "word-matching": dynamic(() => import("@/components/games/MatchingGame"), { ssr: false }),
-  "fruit-counter": dynamic(() => import("@/components/games/FruitCounterGame"), { ssr: false }),
-  "color-sort": dynamic(() => import("@/components/games/ColorSortGame"), { ssr: false }),
-  "letter-scramble": dynamic(() => import("@/components/games/LetterScrambleGame"), { ssr: false }),
+  "myth-buster": dynamic(() => import("@/components/games/myth-buster/MythBusterGame"), { ssr: false }),
 };
 
 export default function GamePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -54,10 +51,17 @@ export default function GamePage({ params }: { params: Promise<{ slug: string }>
             </div>
             <div className="flex items-center gap-2 shrink-0 flex-wrap">
               <span className="poster-tag" style={diff.style}>{diff.label}</span>
-              <span className="poster-tag">
-                <Users size={13} weight="bold" style={{ color: "var(--sindoor)" }} />
-                {formatViews(game.plays)} {t("games.plays")}
-              </span>
+              {game.comingSoon ? (
+                <span className="poster-tag" style={{ backgroundColor: "var(--sindoor)", color: "#FFFBF3" }}>
+                  <Hourglass size={13} weight="fill" />
+                  {t("games.comingSoon")}
+                </span>
+              ) : (
+                <span className="poster-tag">
+                  <Users size={13} weight="bold" style={{ color: "var(--sindoor)" }} />
+                  {formatViews(game.plays)} {t("games.plays")}
+                </span>
+              )}
               <span className="poster-tag">
                 <Star size={13} weight="fill" style={{ color: "var(--haldi)" }} />
                 {t("age")} {game.ageRange}y
@@ -67,7 +71,23 @@ export default function GamePage({ params }: { params: Promise<{ slug: string }>
 
           {/* Game area */}
           <div data-perch="" data-perch-x="0.9" className="poster-card poster-shadow p-6 md:p-10">
-            {GameComponent ? (
+            {game.comingSoon || !GameComponent ? (
+              <div className="flex flex-col items-center text-center gap-5 py-6">
+                <div className="relative w-full max-w-md aspect-[3/2] rounded-2xl overflow-hidden border-[1.5px]" style={{ borderColor: "var(--ink)" }}>
+                  <Image src={game.thumbnail} alt="" fill sizes="448px" className="object-cover grayscale-[35%]" />
+                  <div className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 py-2.5 border-t-[1.5px] text-sm font-extrabold uppercase tracking-wider"
+                    style={{ backgroundColor: "var(--sindoor)", borderColor: "var(--ink)", color: "#FFFBF3" }}>
+                    <Hourglass size={16} weight="fill" />
+                    {t("games.comingSoon")}
+                  </div>
+                </div>
+                <p className="text-lg font-bold max-w-md" style={{ color: "var(--ink)" }}>{t("games.comingSoonMsg")}</p>
+                <Link href="/games" className="poster-btn">
+                  <ArrowLeft size={16} weight="bold" />
+                  Back to games
+                </Link>
+              </div>
+            ) : GameComponent ? (
               <GameComponent />
             ) : (
               <p className="text-center py-12 font-semibold" style={{ color: "var(--muted)" }}>Game loading…</p>

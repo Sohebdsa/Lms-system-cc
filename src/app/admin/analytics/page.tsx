@@ -159,7 +159,7 @@ export default function AnalyticsPage() {
           <p className="text-xs mb-6 font-medium" style={{ color: "var(--muted)" }}>Most popular learning games among primary students</p>
 
           <div className="space-y-3.5">
-            {GAMES.sort((a, b) => b.plays - a.plays).map((game, i) => {
+            {[...GAMES].sort((a, b) => b.plays - a.plays).map((game, i) => {
               const plays = Math.round(game.plays * multiplier);
               return (
                 <div key={game.id} className="flex items-center gap-3">
@@ -172,7 +172,7 @@ export default function AnalyticsPage() {
                     <div className="h-1.5 rounded-full mt-1 overflow-hidden" style={{ backgroundColor: "var(--border)" }}>
                       <motion.div
                         initial={{ width: 0 }}
-                        animate={{ width: `${(game.plays / GAMES[0].plays) * 100}%` }}
+                        animate={{ width: `${(game.plays / Math.max(1, ...GAMES.map((g) => g.plays))) * 100}%` }}
                         transition={{ duration: 0.7, delay: i * 0.08 }}
                         className="h-full rounded-full"
                         style={{ backgroundColor: "var(--teal)" }}

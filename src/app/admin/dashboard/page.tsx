@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import Link from "next/link";
-import Image from "next/image";
+import VideoThumb from "@/components/video/VideoThumb";
 import {
   Eye, GameController, Clock, TrendUp, VideoCamera, ArrowUpRight,
   Plus, CheckCircle, DownloadSimple,
@@ -145,7 +145,7 @@ export default function AdminDashboard() {
                 onMouseLeave={e => { e.currentTarget.style.backgroundColor = "transparent"; e.currentTarget.style.borderColor = "transparent"; }}>
                 <span className="text-xs font-mono font-bold w-4 text-center" style={{ color: "var(--muted)" }}>{i + 1}</span>
                 <div className="relative w-14 h-9 rounded-xl overflow-hidden shrink-0 border" style={{ backgroundColor: "var(--border)", borderColor: "var(--border)" }}>
-                  <Image src={v.thumbnailUrl} alt={v.title} fill className="object-cover" />
+                  <VideoThumb video={v} title={v.title} sizes="56px" compact />
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-bold truncate" style={{ color: "var(--text)" }}>{v.title}</p>

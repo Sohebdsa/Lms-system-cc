@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import Image from "next/image";
+import VideoThumb from "@/components/video/VideoThumb";
 import {
   Plus, Pencil, Trash, Eye, Clock, MagnifyingGlass, X, Check,
   UploadSimple, Play, VideoCamera, Sparkle, Link as LinkIcon
@@ -12,13 +12,6 @@ import { useVideos } from "@/lib/video-store";
 import type { Video, Language } from "@/types";
 
 const LANG_LABELS: Record<Language, string> = { en: "English", hi: "हिंदी", kn: "ಕನ್ನಡ" };
-
-const SAMPLE_THUMBNAILS = [
-  "https://picsum.photos/seed/math-sample/640/360",
-  "https://picsum.photos/seed/science-sample/640/360",
-  "https://picsum.photos/seed/language-sample/640/360",
-  "https://picsum.photos/seed/nature-sample/640/360",
-];
 
 export default function AdminVideosPage() {
   const { videos, addVideo, updateVideo, deleteVideo } = useVideos();
@@ -39,10 +32,10 @@ export default function AdminVideosPage() {
   const [subject, setSubject] = useState(SUBJECTS[0]);
   const [grade, setGrade] = useState(GRADES[0]);
   const [language, setLanguage] = useState<Language>("en");
-  const [videoUrl, setVideoUrl] = useState("https://www.w3schools.com/html/mov_bbb.mp4");
-  const [thumbnailUrl, setThumbnailUrl] = useState(SAMPLE_THUMBNAILS[0]);
+  const [videoUrl, setVideoUrl] = useState("");
+  const [thumbnailUrl, setThumbnailUrl] = useState("");
   const [duration, setDuration] = useState(300);
-  const [tagsInput, setTagsInput] = useState("education, learning");
+  const [tagsInput, setTagsInput] = useState("");
 
   const openAddModal = () => {
     setEditingId(null);
@@ -53,10 +46,10 @@ export default function AdminVideosPage() {
     setSubject(SUBJECTS[0]);
     setGrade(GRADES[0]);
     setLanguage("en");
-    setVideoUrl("https://www.w3schools.com/html/mov_bbb.mp4");
-    setThumbnailUrl(SAMPLE_THUMBNAILS[Math.floor(Math.random() * SAMPLE_THUMBNAILS.length)]);
+    setVideoUrl("");
+    setThumbnailUrl("");
     setDuration(360);
-    setTagsInput("free, lesson, school");
+    setTagsInput("");
     setIsModalOpen(true);
   };
 
@@ -247,7 +240,7 @@ export default function AdminVideosPage() {
                   <td className="px-5 py-3.5">
                     <div className="flex items-center gap-3">
                       <div className="relative w-16 h-10 rounded-xl overflow-hidden shrink-0 border" style={{ borderColor: "var(--border)", backgroundColor: "var(--bg)" }}>
-                        <Image src={video.thumbnailUrl} alt={video.title} fill className="object-cover" />
+                        <VideoThumb video={video} title={video.title} sizes="64px" compact />
                       </div>
                       <div className="min-w-0 max-w-xs">
                         <p className="text-sm font-bold truncate" style={{ color: "var(--text)" }}>{video.title}</p>
@@ -478,8 +471,8 @@ export default function AdminVideosPage() {
                   <div>
                     <label className="block mb-1" style={{ color: "var(--text)" }}>Video MP4 URL</label>
                     <input
-                      type="url"
-                      required
+                      type="text"
+                      placeholder="/videos/my-video.mp4 (optional)"
                       value={videoUrl}
                       onChange={(e) => setVideoUrl(e.target.value)}
                       className="w-full px-3.5 py-2.5 rounded-xl border text-xs font-mono focus:outline-none transition-colors"
@@ -509,29 +502,15 @@ export default function AdminVideosPage() {
                 <div>
                   <label className="block mb-1" style={{ color: "var(--text)" }}>Thumbnail Image URL</label>
                   <input
-                    type="url"
-                    required
+                    type="text"
+                    placeholder="/videos/my-video.jpg (optional)"
                     value={thumbnailUrl}
                     onChange={(e) => setThumbnailUrl(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border text-xs font-mono focus:outline-none transition-colors mb-2"
+                    className="w-full px-3.5 py-2.5 rounded-xl border text-xs font-mono focus:outline-none transition-colors"
                     style={{ backgroundColor: "var(--bg)", borderColor: "var(--border)", color: "var(--text)" }}
                     onFocus={e => (e.currentTarget.style.borderColor = "var(--secondary)")}
                     onBlur={e => (e.currentTarget.style.borderColor = "var(--border)")}
                   />
-                  <div className="flex items-center gap-2">
-                    <span className="text-[11px]" style={{ color: "var(--muted)" }}>Pick sample:</span>
-                    {SAMPLE_THUMBNAILS.map((thumb, idx) => (
-                      <button
-                        type="button"
-                        key={idx}
-                        onClick={() => setThumbnailUrl(thumb)}
-                        className="px-2 py-0.5 rounded-lg border text-[10px] transition-colors"
-                        style={{ backgroundColor: "var(--surface)", borderColor: "var(--border)", color: "var(--text)" }}
-                      >
-                        Sample {idx + 1}
-                      </button>
-                    ))}
-                  </div>
                 </div>
 
                 {/* Tags */}

@@ -26,15 +26,14 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-[1.6fr_1fr_1.4fr] gap-12">
           {/* Brand */}
           <div>
-            <Link href="/" className="inline-flex items-center gap-3">
-              <span className="grid place-items-center w-12 h-12 rounded-full border-[1.5px]" style={{ borderColor: INK, backgroundColor: CREAM }}>
-                <Image src="/CCLOGOONLY.png" alt="" width={40} height={40} className="w-9 h-9 object-contain" />
-              </span>
-              <span className="font-poster text-lg leading-[0.95]">
-                Collective
-                <br />
-                Consciousness
-              </span>
+            {/* Logo sits on a cream card: the gold icon disappears on the haldi background */}
+            <Link
+              href="/"
+              aria-label="Collective Consciousness, home"
+              className="inline-flex rounded-2xl border-[1.5px] px-5 py-4"
+              style={{ borderColor: INK, backgroundColor: CREAM }}
+            >
+              <Image src="/cc-logo.png" alt="Collective Consciousness" width={1200} height={244} className="h-10 w-auto" />
             </Link>
           </div>
 
